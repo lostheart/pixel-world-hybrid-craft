@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "license": "CC0-1.0",
+  "description": "Bundled pixel-art starters (transparent sprites + #FF00FF NB3 reference cards) for immediate restyle, animation, and scene composition testing.",
+  "starters": [
+    {
+      "id": "shangzhou_fangshi_64",
+      "category": "character",
+      "era": "Shang-Zhou Bronze Age",
+      "grid": [64, 64],
+      "sprite": "starters/shangzhou_fangshi_64.png",
+      "nb3Card": "starters/shangzhou_fangshi_64_nb3_card.png",
+      "notes": "Taoist ritual scholar (方士) wearing hemp ritual robe, jade pendant, bronze hairpin, and holding a bronze ritual staff."
+    },
+    {
+      "id": "tang_mingguang_64",
+      "category": "character",
+      "era": "High Tang Dynasty",
+      "grid": [64, 64],
+      "sprite": "starters/tang_mingguang_64.png",
+      "nb3Card": "starters/tang_mingguang_64_nb3_card.png",
+      "notes": "Tang Ming-Guang gilded armored general (明光铠武将) with crimson cloak and Hengdao straight saber."
+    },
+    {
+      "id": "ming_jinyiwei_64",
+      "category": "character",
+      "era": "Ming Dynasty",
+      "grid": [64, 64],
+      "sprite": "starters/ming_jinyiwei_64.png",
+      "nb3Card": "starters/ming_jinyiwei_64_nb3_card.png",
+      "notes": "Ming Embroidered Uniform Guard (锦衣卫) wearing crimson Flying-Fish robe (飞鱼服), black gauze hat, and Xiuchun saber."
+    },
+    {
+      "id": "bldg_shangzhou_temple_256",
+      "category": "building",
+      "era": "Shang-Zhou Bronze Age",
+      "perspective": "iso2to1",
+      "grid": [192, 192],
+      "sprite": "starters/bldg_shangzhou_temple_256.png",
+      "nb3Card": "starters/bldg_shangzhou_temple_nb3_card.png",
+      "notes": "2:1 isometric Shang-Zhou ancestral shrine (商周宗庙) on a stepped rammed-earth terrace, scaled 1:1 with studio_64 characters."
+    }
+  ]
+}

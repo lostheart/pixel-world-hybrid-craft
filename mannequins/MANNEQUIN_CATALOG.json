@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "license": "CC0-1.0 Clean-Room Original",
+  "baseCharacterScale": "studio_64 (64x64 cell, 54-59px tall)",
+  "mannequins": [
+    {
+      "id": "building_iso_192",
+      "category": "building",
+      "perspective": "iso2to1",
+      "virtualGrid": [
+        192,
+        192
+      ],
+      "aspect": "1:1",
+      "card": "mannequins/building_iso_192/ref2_building_iso_192.png",
+      "notes": "Locks 2:1 isometric terrace footprint, front SE stairs, and 1:1 studio_64 doorway height."
+    },
+    {
+      "id": "mount_rider_iso_2x2",
+      "category": "mount_rider",
+      "perspective": "iso2to1_SE",
+      "frames": 4,
+      "cell": [
+        96,
+        96
+      ],
+      "virtualGrid": [
+        192,
+        192
+      ],
+      "aspect": "1:1",
+      "card": "mannequins/mount_rider_iso_2x2/ref2_mount_rider_SE_2x2.png",
+      "notes": "Cross-species quadruped diagonal trot + seated studio_64 rider (horses, stags, etc.)."
+    },
+    {
+      "id": "combat_slash_iso_1x4",
+      "category": "combat_action",
+      "perspective": "iso2to1_SE",
+      "frames": 4,
+      "cell": [
+        64,
+        64
+      ],
+      "virtualGrid": [
+        160,
+        90
+      ],
+      "aspect": "16:9",
+      "card": "mannequins/combat_slash_iso_1x4/ref2_combat_slash_SE_1x4.png",
+      "notes": "2-Bone IK lunge slash with chroma-safe cyan weapon orientation guide bar."
+    },
+    {
+      "id": "axial_court_hall_384x216",
+      "category": "interior_hall",
+      "perspective": "frontal_axial",
+      "virtualGrid": [
+        384,
+        216
+      ],
+      "aspect": "16:9",
+      "card": "mannequins/axial_court_384x216/ref2_axial_court_hall_384x216.png",
+      "notes": "Strict axial-symmetry empty imperial throne hall (3-tier dais, 7-panel screen, empty throne, 4 dragon pillars)."
+    },
+    {
+      "id": "emperor_seated_S_64",
+      "category": "seated_character",
+      "perspective": "frontal_S",
+      "cell": [
+        64,
+        64
+      ],
+      "virtualGrid": [
+        64,
+        64
+      ],
+      "aspect": "1:1",
+      "card": "mannequins/axial_court_384x216/ref2_emperor_seated_S_64.png",
+      "notes": "Standalone South-facing seated ruler (~44px true seated height) with zero chair baked in."
+    },
+    {
+      "id": "civil_official_N_1x4",
+      "category": "court_action",
+      "perspective": "frontal_N",
+      "frames": 4,
+      "cell": [
+        64,
+        64
+      ],
+      "virtualGrid": [
+        160,
+        90
+      ],
+      "aspect": "16:9",
+      "card": "mannequins/axial_court_384x216/ref2_civil_official_N_1x4.png",
+      "notes": "Straight-North pure back-view 4-frame respectful bow designed for Palette-Swap-First HSV rank multiplication."
+    }
+  ]
+}
