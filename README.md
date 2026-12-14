@@ -1,176 +1,181 @@
 # Pixel World Hybrid Craft (`pixel-world-hybrid-craft`)
 
-> **高阶混合像素游戏美术管线 · 开源 Agent Skill & 可复刻工具链**  
+<p align="center">
+  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
+</p>
+
 > **An Open-Source Hybrid Pixel-Art World Production Agent Skill & Reproducible CLI Toolchain**
 
 [![License: MIT + CC0](https://img.shields.io/badge/License-MIT%20(Code)%20%2B%20CC0%20(Art)-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md%20Ready-orange.svg)](SKILL.md)
 
-**`pixel-world-hybrid-craft`** 是一套面向 2D/2.5D 像素游戏的**全场景高阶混合像素美术生产管线**。它将 **自研 CC0 3D Z-Buffer 母版（建筑 / 坐骑 / 战斗挥砍 / 中轴大殿内景）**、**零成本白模预演门禁（Whitebox Previs Gate）**、**NB3 (Nano Banana 2) 极简锚点贴皮与无损虚拟网格抽帧**、**零 API 成本 HSV 分色倍增（Palette-Swap-First）**、**程序化匾额手术与像素 VFX** 深度融合，让独立开发者、工作室与 AI Agent 能用**极低 API 成本**批量生产**比例 1:1 锁死、无损透明、可直接导入 Godot / Unity / Phaser 的像素游戏世界**。
+**`pixel-world-hybrid-craft`** is a full-scene **Hybrid Pixel-Art World Pipeline** for 2D/2.5D games. It unifies **custom CC0 3D Z-buffer mannequins** (2:1 isometric buildings, 4-frame mounts + riders, combat slash IK, and 16:9 frontal-axial symmetrical interiors), a **zero-cost Whitebox Previs Gate**, **minimal NB3 (Nano Banana 2) texture stamping with lossless virtual-grid extraction**, **zero-API HSV Palette-Swap-First crowd multiplication**, and **programmatic plaque surgery + procedural pixel VFX** — enabling indie developers, studios, and AI Agents to produce **1:1 scale-locked, alpha-clean, Godot / Unity / Phaser-ready pixel game worlds** at a fraction of pure-AI cost.
 
-> **致谢与灵感来源 / Acknowledgments & Upstream Inspiration**  
-> 本项目的核心人物抽帧与 3D 肢体分色母版思想深度借鉴了优秀的开源项目 [**`cayden970207/nb3-pixel-character-craft`**](https://github.com/cayden970207/nb3-pixel-character-craft)（代码 MIT / 母版 CC0-1.0）。  
-> 我们在其角色精灵管线基础上，将其全面扩展为**覆盖建筑、坐骑、战斗动作、正中轴大殿内景、百官分色倍增、白模预演与动态场景合图的完整世界级混合管线**（详见文末 [借鉴与创新对比](#-借鉴与创新对比--upstream-credit--extensions)）。
+> **Acknowledgments & Upstream Inspiration**  
+> The core character sprite extraction and 3D Z-buffer 4-tone limb-coded mannequin concepts in this repository draw direct inspiration from the excellent open-source project [**`cayden970207/nb3-pixel-character-craft`**](https://github.com/cayden970207/nb3-pixel-character-craft) (MIT code / CC0-1.0 mannequins).  
+> Building on that character-sprite foundation, this project extends the methodology into a **complete world-scale hybrid pipeline** covering 2:1 isometric buildings, cross-species mounted riders, combat slash IK, grand symmetrical empty interiors, zero-API palette-swapped crowds, whitebox previsualization, and dynamic Y-Sort scene composition (see [Upstream Credit & Extensions](#upstream-credit--extensions)).
 
 ---
 
-## Visual Showcase · 实测效果一览
+## Visual Showcase
 
-### 1. 盛唐·太极殿早朝议政（16 人动态合图 = 仅 3 次 NB3 贴皮 + 零成本 HSV 四品官服分色 + 程序化特效）
+### 1. High Tang Imperial Morning Court (16 Animated Characters = Only 3 NB3 Calls + Zero-API HSV Rank Swaps + Procedural VFX)
 
-*仅调用 **3 次** NB3（空太极殿内景 1 张 + 独立端坐皇帝 1 张 + 1 条纯蓝基础文官鞠躬条），其余 12 名紫/绯/绿/青四品文官全部由 `palette_swap.py` 零 API 生成，4 名武将侍卫直接零成本复用 `iso8` 8 向表，并叠加程序化匾额精修（`太 极 殿`）、8 帧鹤炉袅烟、宫灯呼吸光晕与动态 Y-Sort。*
+*Built with just **3 NB3 calls** (1 empty Taiji Hall interior + 1 standalone seated Emperor + 1 pure-blue bowing official strip). All 12 civil officials across 4 historical ranks (purple / crimson / green / blue) are generated for `$0` via `palette_swap.py`, the 4 armored generals & guards directly reuse existing `iso8` 8-dir sheets at `$0`, and the scene finishes with programmatic plaque calligraphy surgery (`太 极 殿`), 8-frame crane-censer incense smoke, breathing lantern halos, and dynamic Y-Sort.*
 
-| 白模预演门禁（Whitebox Previs · `$0` 验空间） | 最终混合实装（Final Hybrid Scene · 动态预览） |
+| Whitebox Previs Gate (`$0` Spatial & Scale Check) | Final Hybrid Scene (Animated Preview) |
 | :---: | :---: |
 | ![Whitebox Previs](samples/showcase_axial_court_previs.png) | ![Final Imperial Court GIF](samples/demo_axial_court_final.gif) |
 
-### 2. 户外 2:1 等距大世界 1:1 比例同框（建筑 + 8 向角色 + 跨物种 4 帧坐骑 + 战斗挥砍）
+### 2. Outdoor 2:1 Isometric World at Locked 1:1 Scale (Buildings + 8-Dir Characters + Cross-Species Mounts + Combat)
 
-| 1:1 等距大世界实景同框（动态） | 8 向等距巡航（5 次 NB3 自动镜像 = 8 向） |
+| 1:1 Isometric World Composition (Animated) | 8-Direction Isometric Walk (5 NB3 Calls + Auto-Mirror = 8 Dirs) |
 | :---: | :---: |
 | ![Grand World 1:1 GIF](samples/demo_grand_world_1to1.gif) | ![Iso8 8-Dir Compass GIF](samples/demo_iso8_8dir_compass.gif) |
 
-| 三朝跨物种坐骑 4 帧小跑（白鹿 / 战马 / 边骑） | 2-Bone IK 4 帧拔刀挥砍（`0.0%` 漏色） |
+| Cross-Species 4-Frame Mount Trot (Stag / Warhorse / Cavalry) | 2-Bone IK 4-Frame Combat Slash (`0.0%` Background Leak) |
 | :---: | :---: |
 | ![3-Dynasties Mounts GIF](samples/demo_3dynasties_mounts.gif) | ![Combat Slash GIF](samples/demo_combat_slash.gif) |
 
-| 2:1 等距跨朝代建筑（1:1 锁定 `studio_64` 门洞比例） |
+| 2:1 Isometric Multi-Era Buildings (1:1 Locked to `studio_64` Doorway Scale) |
 | :---: |
 | ![Buildings 1:1 Showcase](samples/showcase_buildings_1to1.png) |
 
 ---
 
-## Core Architecture · 四层高阶混合管线架构
+## Core Architecture: 4-Layer Hybrid Pipeline
 
-不让单一技术硬抗所有环节，而是让 **AI（NB3）** 与 **确定性代码（Python / Engine）** 各司其职：
+Instead of forcing one tool to do everything, route every asset to the optimal balance of **AI (NB3)** and **deterministic code (Python / Game Engine)**:
 
 ```text
 +-----------------------------------------------------------------------------+
-| Layer 4: 引擎与场景装配层 (Godot 4 / Unity / Phaser 3 / Python Compositor)   |
-|   -> 动态 Y-Sort (foot_y 排序)、镜头构图、任意调座/阵型、像素 RPG 对话框       |
+| Layer 4: Engine & Scene Assembly (Godot 4 / Unity / Phaser 3 / Python)      |
+|   -> Dynamic Y-Sort (foot_y), camera framing, instant seat/formation edits  |
 +-----------------------------------------------------------------------------+
-| Layer 3: 程序化像素 VFX、微图标与匾额精修手术 (100% 确定性代码 · $0 API)      |
-|   -> 8 帧袅烟、宫灯呼吸光晕、32×32 UI 图标、3 秒修复 AI 像素汉字乱码匾额       |
+| Layer 3: Procedural Pixel VFX, Micro-Icons & Plaque Surgery ($0 API)        |
+|   -> 8f incense smoke, breathing lantern halos, 32x32 UI, 3s plaque fix     |
 +-----------------------------------------------------------------------------+
-| Layer 2: 角色、坐骑与群像倍增层 (NB3 锚点 + Palette-Swap-First HSV 换色)      |
-|   -> 8 向行走、战斗挥砍、独立端坐君主、纯蓝基础文官 -> 零 API 一变四/一变八    |
+| Layer 2: Characters, Riders & Crowd Multiplication (NB3 + HSV Palette Swap) |
+|   -> 8-dir walks, combat slashes, seated rulers, 1 blue base -> 4-8 ranks   |
 +-----------------------------------------------------------------------------+
-| Layer 1: 英雄建筑 / 空大殿内景 / 大坐骑 + 无缝底图 (自定义 CC0 母版 + NB3)     |
-|   -> 建筑与宏大内景【严格空景】交给 NB3 贴皮；通用重复地砖/道路交给程序无缝平铺 |
+| Layer 1: Hero Buildings / Empty Interiors / Mounts + Seamless Terrain       |
+|   -> Hero architecture & STRICTLY EMPTY halls via Custom CC0 Mannequin+NB3; |
+|      generic repeating floor/road tiles via procedural tiling               |
 +-----------------------------------------------------------------------------+
 ```
 
-### 实战踩坑总结出的 5 条核心铁律
+### 5 Hard-Earned Production Rules
 
-1. **内景分工黄金法则**：**绝不用纯程序扁平几何色块画英雄大殿/宫殿内景**（会与精细的 `64×64` AI 像素人物产生强烈画风割裂）。正确做法是用自研 CC0 轴对称母版让 NB3 贴出**严格无人的空殿背景**，再在引擎/合成层把独立人物与动态特效 Y-Sort 叠上去。
-2. **白模预演门禁（Whitebox Previs Gate）**：调用 NB3 给大殿/君主贴皮之前，先用 `compose_axial_court.py --mode previs` 把现有像素小人放进 CC0 白模殿堂里验一遍。只需 2 秒、`$0` 成本，即可提前抓出座椅高度差、人物遮挡、视距比例问题。
-3. **分色优先设计（Palette-Swap-First）**：凡是有多官阶/多阵营变体的群像角色，刻意把母本主袍色调定在**纯靛蓝色（`#356099`，HSV `H ∈ [0.52, 0.70]`）**——既与肤色/黑帽/金带/白笏板色相完全隔离，又避开 `#FF00FF` 绿幕冲突；抽帧后用 `tools/palette_swap.py` 0.2 秒零成本裂变为紫/绯/绿/青四品官服。
-4. **双视角零成本复用**：户外探索用 **2:1 等距 8 向（`iso8`）**，朝堂/神庙仪式用 **正中轴对称（`384×216` 16:9）**——正中轴里的背向朝拜人物直接复用 `iso8` 的 `N`（正北）行，面向镜头的侍卫直接复用 `S`（正南）行，无需重画！
-5. **程序化匾额手术**：不要死磕重抽 10 次 NB3 指望 AI 画出清晰的像素汉字。直接保留 AI 绘制的金龙雕花匾框，用代码 3 秒抹除内芯乱码并印上高清点阵金字（如 `太 极 殿`）。
+1. **Golden Rule for Hero Interiors**: **Never draw hero palace/temple interiors with flat procedural polygons** — they clash immediately against rich `64×64` AI pixel characters. Instead, generate a **strictly empty** hero interior hall using a custom axial-symmetry CC0 mannequin + NB3, then Y-Sort independent sprites and procedural VFX on top.
+2. **Mandatory Whitebox Previs Gate**: Before paying for NB3 hall or ruler textures, run `compose_axial_court.py --mode previs` to place real character sprites onto the flat CC0 architectural mannequin. In 2 seconds at `$0`, you catch seat-height mismatches, occlusion bugs, and framing issues.
+3. **Palette-Swap-First Hue Isolation**: For any multi-rank or multi-faction crowd class (officials, troops, mages), deliberately generate the base outfit in **pure indigo-blue (`#356099`, HSV `H ∈ [0.52, 0.70]`)** — isolated from warm skin tones, black hats/hair, gold belts, and ivory props, while safely avoiding `#FF00FF` chroma-key collisions. Then run `tools/palette_swap.py` to multiply 1 base sprite into 4–8 ranks in 0.2 seconds at `$0`.
+4. **Dual-Perspective Zero-Cost Reuse**: Use **2:1 Isometric 8-Dir (`iso8`)** for outdoor exploration and **Frontal-Axial Symmetry (`384×216` 16:9)** for ceremonial interiors — back-facing court attendees reuse the `N` row and front-facing guards reuse the `S` row straight from your existing `iso8` walk sheets with zero extra generation.
+5. **Programmatic Plaque Surgery**: Never waste 10 NB3 re-rolls hoping AI renders legible tiny pixel text on architectural plaques. Keep the AI-painted carved gilded border and use code to cleanly stamp crisp pixel calligraphy (e.g., `太 极 殿` or `WAR ROOM`) in 3 seconds at `$0`.
 
 ---
 
-## Quick Start · 1 分钟本地完整复刻
+## Quick Start: 1-Minute Local Reproduction
 
-只需 Python 3.10+ 与 `uv`（或已安装 `pillow` + `numpy`），无需任何 API Key 即可立即在本地跑通整套工具链并复现太极殿早朝动态场景：
+Requires only Python 3.10+ and `uv` (or `pillow` + `numpy`). **No API key required** to run the full CLI toolchain and reproduce the animated 16-character Imperial Morning Court locally:
 
 ```bash
-# 1. 克隆仓库
+# 1. Clone the repository
 git clone https://github.com/lostheart/pixel-world-hybrid-craft.git
 cd pixel-world-hybrid-craft
 
-# 2. 一键重新生成全部 6 套 CC0 3D Z-Buffer 母版 + MANNEQUIN_CATALOG.json
+# 2. Regenerate all 6 CC0 3D Z-buffer mannequins + MANNEQUIN_CATALOG.json
 uv run --with pillow --with numpy python3 tools/build_mannequins.py
 
-# 3. 测试无损虚拟网格抽帧（实测 leak_pct = 0.0%）
+# 3. Verify lossless virtual-grid extraction (measured leak_pct = 0.0%)
 uv run --with pillow --with numpy python3 tools/extract_pixel_asset.py \
   --input starters/tang_mingguang_64_nb3_card.png \
   --output out_demo/tang_extracted.png \
   --mode single --grid 64x64
 
-# 4. 测试零 API HSV 四品官服分色倍增（1 张纯蓝文官 -> 4 品官服序列帧）
+# 4. Run zero-API HSV Palette-Swap-First multiplication (1 blue base -> 4 rank strips)
 uv run --with pillow --with numpy python3 tools/palette_swap.py \
   --input samples/court_assets/civil_official_blue_N_4f.png \
   --preset tang_ranks \
   --out-dir out_demo/swaps
 
-# 5. 一键复现白模预演门禁（Previs）与最终 16 人盛唐太极殿早朝动态场景（PNG + GIF）
+# 5. Reproduce both Whitebox Previs and the final 16-character animated court (PNG + GIF)
 uv run --with pillow --with numpy python3 tools/compose_axial_court.py --mode previs --out-dir out_demo/previs
 uv run --with pillow --with numpy python3 tools/compose_axial_court.py --mode final --plaque "太 极 殿" --out-dir out_demo/final
 ```
 
-> 你可以把 `--plaque "太 极 殿"` 改成任意匾额文字（如 `"奉 天 殿"`、`"大 宗 庙"`、`"WAR ROOM"`），立即生成属于你的定制版本！
+> Change `--plaque "太 极 殿"` to any custom hall title (e.g., `"奉 天 殿"`, `"GRAND HALL"`, `"WAR ROOM"`) to stamp your own crisp plaque instantaneously.
 
 ---
 
-## Install as an Agent Skill · 作为 AI Agent Skill 安装
+## Install as an Agent Skill
 
-本仓库根目录包含标准规范的 [`SKILL.md`](SKILL.md)，支持主流 AI Coding / Creative Agent（Antigravity / Claude Code / Codex / OpenCode 等）：
+The repository root ships a standard [`SKILL.md`](SKILL.md) compatible with modern AI Coding / Creative Agents (Antigravity, Claude Code, Codex, OpenCode, etc.):
 
 ```bash
-# 方式 A：安装到全局 Agent Skills 目录（以 Antigravity / Gemini CLI 为例）
+# Option A: Install to your global Agent Skills directory (e.g. Antigravity / Gemini CLI)
 git clone https://github.com/lostheart/pixel-world-hybrid-craft.git \
   ~/.gemini/config/skills/pixel-world-hybrid-craft
 
-# 方式 B：安装到当前游戏项目的 .agents/skills/ 目录
+# Option B: Install directly into your game project's .agents/skills/ directory
 git clone https://github.com/lostheart/pixel-world-hybrid-craft.git \
   ./.agents/skills/pixel-world-hybrid-craft
 ```
 
-安装后，直接对 Agent 下达指令即可自动触发整套白模预演 + NB3 贴皮 + 无损抽帧 + HSV 分色 + 场景合成流程，例如：
-- *“使用 pixel-world-hybrid-craft 管线，先出白模预演，再做一套明代奉天殿早朝的像素场景和锦衣卫坐骑动画。”*
-- *“Use pixel-world-hybrid-craft to build a 2:1 isometric medieval guild hall, a 4-frame griffin rider, and 4 palette-swapped council mages.”*
+Once installed, prompt your agent directly to trigger the Whitebox Previs → NB3 Stamping → Lossless Extraction → HSV Palette Swap → Scene Composition pipeline:
+- *"Use pixel-world-hybrid-craft to build a 2:1 isometric medieval guild hall, a 4-frame griffin rider, and 4 palette-swapped council mages — show me the whitebox previs first."*
+- *"使用 pixel-world-hybrid-craft 管线，先出白模预演，再做一套明代奉天殿早朝的像素场景和锦衣卫坐骑动画。"*
 
 ---
 
-## Repository Structure · 仓库目录结构
+## Repository Structure
 
 ```text
 pixel-world-hybrid-craft/
-├── SKILL.md                            # Agent Skill 核心协议与执行门禁定义
-├── README.md                           # 项目总览与快速复刻指南（本文件）
-├── LICENSE                             # 双协议：代码/文档 MIT + 美术/母版/样例 CC0-1.0
-├── mannequins/                         # 6 套自研 CC0 3D Z-Buffer 像素母版
-│   ├── MANNEQUIN_CATALOG.json          # 母版元数据索引（网格/比例/用途）
-│   ├── building_iso_192/               # 2:1 等距建筑母版（锁定 1:1 门洞与台阶）
-│   ├── mount_rider_iso_2x2/            # 2:1 等距跨物种四足坐骑 + 骑手 4 帧小跑母版
-│   ├── combat_slash_iso_1x4/           # 2-Bone IK 4 帧战斗挥砍母版（青色刀轨引导）
-│   └── axial_court_384x216/            # 正中轴空殿 (384×216) + 端坐君主 (64×64) + 背向文官 (1×4)
-├── starters/                           # 4 套开箱即用的 CC0 像素起手资产（透明图 + #FF00FF 卡片）
+├── SKILL.md                            # Agent Skill protocol, 4 gates & CLI workflow
+├── README.md                           # English documentation & quickstart (this file)
+├── README.zh-CN.md                     # 简体中文完整文档与快速复刻指南
+├── LICENSE                             # Dual license: MIT (code/docs) + CC0-1.0 (art/mannequins)
+├── mannequins/                         # 6 custom CC0 3D Z-buffer pixel mannequins
+│   ├── MANNEQUIN_CATALOG.json          # Metadata index (grids, scale anchors, aspects)
+│   ├── building_iso_192/               # 2:1 iso building mannequin (1:1 studio_64 doorway lock)
+│   ├── mount_rider_iso_2x2/            # Cross-species quadruped mount + rider 4-frame trot
+│   ├── combat_slash_iso_1x4/           # 2-Bone IK 4-frame combat slash (cyan blade guide)
+│   └── axial_court_384x216/            # Empty axial hall (384x216), seated ruler (64x64), bowing official (1x4)
+├── starters/                           # 4 ready-to-use CC0 pixel starters (transparent + #FF00FF cards)
 │   ├── STARTER_CATALOG.json
-│   ├── shangzhou_fangshi_64*.png       # 商周方士 (64×64)
-│   ├── tang_mingguang_64*.png          # 盛唐明光铠武将 (64×64)
-│   ├── ming_jinyiwei_64*.png           # 明代锦衣卫飞鱼服 (64×64)
-│   └── bldg_shangzhou_temple_*.png     # 商周宗庙 2:1 等距建筑
-├── tools/                              # 100% 独立可运行的 Python CLI 工具链
-│   ├── pixel_zcanvas.py                # 3D Z-Buffer + 2-Bone IK + 4 色阶渲染内核
-│   ├── build_mannequins.py             # 全套 6 种 CC0 母版生成器（二次定制模板）
-│   ├── extract_pixel_asset.py          # 通用无损虚拟网格抽帧器（single/2x2/1x4/2x4/scene）
-│   ├── palette_swap.py                 # 零 API HSV 色域保护换色倍增器
-│   └── compose_axial_court.py          # 一键可复现朝堂混合合成器（Previs/Final/匾额/VFX/GIF）
-├── references/                         # 深度实战文档与可直接复制的提示词库
-│   ├── hybrid-architecture.md          # 四层混合架构、AI/程序分工边界与 ROI 实测对比
-│   ├── production-sop.md               # 5 步工业化 SOP、白模门禁清单与跨题材复用蓝图
-│   ├── prompt-cookbook.md              # 7 大类资产的 NB3 实战 Prompt 模板与排错手册
-│   └── engine-import-guide.md          # Godot 4 / Unity / Phaser 3 像素导入与 Y-Sort 指南
-└── samples/                            # 全部实测静态图、动态 GIF 与朝堂本地复现素材包
-    ├── court_assets/                   # 太极殿空殿、端坐皇帝、纯蓝文官、8向武将透明素材
-    └── showcase_* / demo_*.gif         # 完整实测展示集
+│   ├── shangzhou_fangshi_64*.png       # Shang-Zhou Taoist Scholar (64x64)
+│   ├── tang_mingguang_64*.png          # High Tang Ming-Guang Armored General (64x64)
+│   ├── ming_jinyiwei_64*.png           # Ming Dynasty Jinyiwei Guard (64x64)
+│   └── bldg_shangzhou_temple_*.png     # Shang-Zhou 2:1 Iso Ancestral Shrine
+├── tools/                              # 100% self-contained Python CLI toolchain
+│   ├── pixel_zcanvas.py                # 3D Z-buffer + 2-Bone IK + 4-tone rendering kernel
+│   ├── build_mannequins.py             # Generator for all 6 CC0 mannequins (template for custom rigs)
+│   ├── extract_pixel_asset.py          # Generalized lossless extractor (single/2x2/1x4/2x4/scene)
+│   ├── palette_swap.py                 # Zero-API HSV region-protected palette-swap multiplier
+│   └── compose_axial_court.py          # 1-command Hybrid Court compositor (Previs/Final/Plaque/VFX/GIF)
+├── references/                         # Deep-dive manuals & copy-paste NB3 prompt library
+│   ├── hybrid-architecture.md          # 4-layer architecture, AI vs Procedural matrix & ROI benchmarks
+│   ├── production-sop.md               # 5-step industrial SOP, Previs checklist & cross-genre reuse
+│   ├── prompt-cookbook.md              # Battle-tested NB3 prompts for all 7 asset classes + troubleshooting
+│   └── engine-import-guide.md          # Godot 4, Unity & Phaser 3 pixel-perfect & Y-Sort import guide
+└── samples/                            # All verified PNG showcases, animated GIFs & court reproduction assets
+    ├── court_assets/                   # Transparent hall, seated emperor, blue official & 8-dir general
+    └── showcase_* / demo_*.gif         # Complete visual benchmark gallery
 ```
 
 ---
 
-## 借鉴与创新对比 / Upstream Credit & Extensions
+## Upstream Credit & Extensions
 
-本项目向 [**`cayden970207/nb3-pixel-character-craft`**](https://github.com/cayden970207/nb3-pixel-character-craft) 致以诚挚谢意。以下是明确的能力继承与扩展边界：
+We sincerely thank [**`cayden970207/nb3-pixel-character-craft`**](https://github.com/cayden970207/nb3-pixel-character-craft) for pioneering the foundational NB3 pixel-character methodology. Here is the exact boundary of what is adapted versus newly extended:
 
-| 维度 | 借鉴自 `nb3-pixel-character-craft` | 本项目 (`pixel-world-hybrid-craft`) 的原创扩展 |
+| Dimension | Learned / Adapted from `nb3-pixel-character-craft` | Original Extensions in `pixel-world-hybrid-craft` |
 | :--- | :--- | :--- |
-| **核心渲染引擎** | 3D Z-Buffer 4 色阶肢体分色母版思想 | 重构独立 `pixel_zcanvas.py`，新增建筑体块投影、四足动物骨骼、2-Bone IK 武器青色轨迹引导杆、中轴透视殿堂生成器 |
-| **虚拟网格与抽帧** | `>=10x` 虚拟像素块规律、`#FF00FF` 绿幕、亚像素相位搜索 + 3×3 中值无损抽帧 | 泛化为 `extract_pixel_asset.py`，统一支持 `single`、`2x2` 坐骑、`1x4` 挥砍/朝拜、`2x4` 行走与 `scene` 无绿幕全画幅内景 |
-| **资产覆盖范围** | 2D / 2.5D 角色步行与待机序列帧 | 扩展至 **2:1 等距建筑（1:1 门洞锁定）**、**跨物种 4 帧坐骑+骑手**、**4 帧战斗挥砍**、**16:9 正中轴宏大空殿**、**独立端坐君主** |
-| **生产流程与降本** | 单角色 5 方向自动镜像 8 向 | 首创 **白模预演门禁（Whitebox Previs Gate）**、**Palette-Swap-First 零 API HSV 群像倍增**、**程序化匾额手术** 与 **4 层混合场景合图** |
+| **3D Mannequin Kernel** | 3D Z-buffer 4-tone limb-coded mannequin rendering | Clean-room `pixel_zcanvas.py` adding isometric architectural projection, quadruped mount rigs, 2-Bone IK cyan weapon guide bars, and frontal-axial palace geometry |
+| **Grid & Extraction** | `>=10x` virtual-pixel block law, `#FF00FF` chroma key, sub-pixel phase search + 3×3 median extraction | Generalized `extract_pixel_asset.py` unifying `single`, `2x2` mounts, `1x4` combat/court strips, `2x4` walk sheets, and full-bleed `scene` interiors |
+| **Asset Coverage** | 2D / 2.5D character walk & idle sprite sheets | Extended to **2:1 iso buildings (1:1 doorway lock)**, **cross-species 4-frame mounts + riders**, **4-frame combat slashes**, **16:9 empty axial throne halls**, and **standalone seated rulers** |
+| **Workflow & ROI** | 5-direction auto-mirroring to 8 directions | Introduced **Whitebox Previs Gate**, **Palette-Swap-First zero-API HSV crowd multiplication**, **programmatic plaque calligraphy surgery**, and **4-layer hybrid scene composition** |
 
 ---
 
