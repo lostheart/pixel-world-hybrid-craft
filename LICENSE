@@ -35,24 +35,3 @@ https://creativecommons.org/publicdomain/zero/1.0/
 
 You may copy, modify, distribute, and use these art assets in personal or
 commercial games without asking permission.
-
-================================================================================
-3. ATTRIBUTION & UPSTREAM INSPIRATION
-================================================================================
-
-This project builds upon and extends concepts pioneered by the open-source
-project `nb3-pixel-character-craft` by cayden970207:
-https://github.com/cayden970207/nb3-pixel-character-craft
-(Licensed under MIT for code and CC0-1.0 for mannequins/starters).
-
-Specifically, `pixel-world-hybrid-craft` draws inspiration from and adapts:
-- 3D Z-buffer 4-tone limb-coded mannequin rendering (`tools/pixel_zcanvas.py`)
-- The >=10x virtual-pixel block fidelity rule for NB3 / Nano Banana 2 image models
-- Sub-pixel phase optimization and 3x3 median lossless extraction (`tools/extract_pixel_asset.py`)
-- Strict #FF00FF chroma-key background separation and clean nearest-neighbor pipelines
-
-All 2:1 isometric building mannequins, cross-species quadruped mount+rider
-mannequins, combat slash IK mannequins, frontal-axial symmetrical throne hall
-mannequins, the Whitebox Previs Gate workflow, Zero-API HSV Palette-Swap-First
-sprite multiplication, programmatic plaque text surgery, and the Hybrid World
-Compositor are original extensions developed for this repository.

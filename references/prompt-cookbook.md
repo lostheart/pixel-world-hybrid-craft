@@ -89,7 +89,7 @@ CRITICAL RULES:
 
 - **Ref 1 (Character Identity)**: Your `64×64` `#FF00FF` character card.
 - **Ref 2 (IK Pose & Blade Lock)**: `mannequins/combat_slash_iso_1x4/ref2_combat_slash_SE_1x4.png`
-- **Extractor**: `--mode 1x4 --grid 160x90 --cell 64 --foot-y 61`
+- **Extractor**: `--mode 1x4 --grid 160x90 --cell 64 --foot-y 58`
 
 ```text
 Crisp 2:1 isometric pixel art 1x4 horizontal combat animation strip (4 poses
@@ -171,7 +171,7 @@ CRITICAL RULES:
 
 - **Ref 1 (Style Anchor)**: Style-matching character card.
 - **Ref 2 (Back-View Bow Lock)**: `mannequins/axial_court_384x216/ref2_civil_official_N_1x4.png`
-- **Extractor**: `--mode 1x4 --grid 160x90 --cell 64 --foot-y 61`
+- **Extractor**: `--mode 1x4 --grid 160x90 --cell 64 --foot-y 58`
 - **Post-process**: Run `tools/palette_swap.py --preset tang_ranks`
 
 ```text

@@ -10,11 +10,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md%20Ready-orange.svg)](SKILL.md)
 
-**`pixel-world-hybrid-craft`** 是一套面向 2D/2.5D 像素游戏的**全场景高阶混合像素美术生产管线**。它将 **自研 CC0 3D Z-Buffer 母版（建筑 / 坐骑 / 战斗挥砍 / 中轴大殿内景）**、**零成本白模预演门禁（Whitebox Previs Gate）**、**NB3 (Nano Banana 2) 极简锚点贴皮与无损虚拟网格抽帧**、**零 API 成本 HSV 分色倍增（Palette-Swap-First）**、**程序化匾额手术与像素 VFX** 深度融合，让独立开发者、工作室与 AI Agent 能用**极低 API 成本**批量生产**比例 1:1 锁死、无损透明、可直接导入 Godot / Unity / Phaser 的像素游戏世界**。
-
-> **致谢与灵感来源**  
-> 本项目的核心人物抽帧与 3D 肢体分色母版思想深度借鉴了优秀的开源项目 [**`cayden970207/nb3-pixel-character-craft`**](https://github.com/cayden970207/nb3-pixel-character-craft)（代码 MIT / 母版 CC0-1.0）。  
-> 我们在其角色精灵管线基础上，将其全面扩展为**覆盖建筑、坐骑、战斗动作、正中轴大殿内景、百官分色倍增、白模预演与动态场景合图的完整世界级混合管线**（详见文末 [借鉴与创新对比](#借鉴与创新对比)）。
+**`pixel-world-hybrid-craft`** 是一套面向 2D/2.5D 像素游戏的**全场景高阶混合像素美术生产管线**。它将 **自研 CC0 3D Z-Buffer 母版（建筑 / 坐骑 / 战斗挥砍 / 中轴大殿内景）**、**七档 1:1 标准人物比例规范**、**零成本白模预演门禁（Whitebox Previs Gate）**、**整身预烘焙精灵表与无损虚拟网格抽帧**、**零 API 成本 HSV 分色倍增（Palette-Swap-First）**、**程序化匾额手术与像素 VFX** 深度融合，让独立开发者、工作室与 AI Agent 能用**极低 API 成本**批量生产**比例 1:1 锁死、无损透明、可直接导入 Godot / Unity / Phaser 的像素游戏世界**。
 
 ---
 
@@ -42,6 +38,10 @@
 | :---: |
 | ![Buildings 1:1 Showcase](samples/showcase_buildings_1to1.png) |
 
+| 七档 1:1 标准人物比例预演（`1m ~ 32px` · 成年头宽 `17–20px` · 站/坐/蹲三态齐平） |
+| :---: |
+| ![七档 1:1 标准人物比例预演](samples/showcase_body_archetypes_1to1.png) |
+
 ---
 
 ## 四层高阶混合管线架构
@@ -64,13 +64,14 @@
 +-----------------------------------------------------------------------------+
 ```
 
-### 实战踩坑总结出的 5 条核心铁律
+### 实战踩坑总结出的 6 条核心铁律
 
 1. **内景分工黄金法则**：**绝不用纯程序扁平几何色块画英雄大殿/宫殿内景**（会与精细的 `64×64` AI 像素人物产生强烈画风割裂）。正确做法是用自研 CC0 轴对称母版让 NB3 贴出**严格无人的空殿背景**，再在引擎/合成层把独立人物与动态特效 Y-Sort 叠上去。
 2. **白模预演门禁（Whitebox Previs Gate）**：调用 NB3 给大殿/君主贴皮之前，先用 `compose_axial_court.py --mode previs` 把现有像素小人放进 CC0 白模殿堂里验一遍。只需 2 秒、`$0` 成本，即可提前抓出座椅高度差、人物遮挡、视距比例问题。
 3. **分色优先设计（Palette-Swap-First）**：凡是有多官阶/多阵营变体的群像角色，刻意把母本主袍色调定在**纯靛蓝色（`#356099`，HSV `H ∈ [0.52, 0.70]`）**——既与肤色/黑帽/金带/白笏板色相完全隔离，又避开 `#FF00FF` 绿幕冲突；抽帧后用 `tools/palette_swap.py` 0.2 秒零成本裂变为紫/绯/绿/青四品官服。
 4. **双视角零成本复用**：户外探索用 **2:1 等距 8 向（`iso8`）**，朝堂/神庙仪式用 **正中轴对称（`384×216` 16:9）**——正中轴里的背向朝拜人物直接复用 `iso8` 的 `N`（正北）行，面向镜头的侍卫直接复用 `S`（正南）行，无需重画！
 5. **程序化匾额手术**：不要死磕重抽 10 次 NB3 指望 AI 画出清晰的像素汉字。直接保留 AI 绘制的金龙雕花匾框，用代码 3 秒抹除内芯乱码并印上高清点阵金字（如 `太 极 殿`）。
+6. **整身预烘焙 + HSV 分色 & 七档 1:1 人物比例标准**：核心武器/重点外观统一走 **3D 白模整身预烘焙精灵表**，阵营/品阶变体统一走 **`palette_swap.py` 零费 HSV 分色**；全角色比例严格锁死在 `tools/body_archetypes.py` 的 **七档标准体型**（`1m ≈ 32px`、成年头宽 **`17–20px`**、`SEAT_TOP_Z = 13px`、引擎 `scale` 仅允许 `±1.0`），详见 [references/character-proportion-standard.md](references/character-proportion-standard.md)。
 
 ---
 
@@ -83,22 +84,25 @@
 git clone https://github.com/lostheart/pixel-world-hybrid-craft.git
 cd pixel-world-hybrid-craft
 
-# 2. 一键重新生成全部 6 套 CC0 3D Z-Buffer 母版 + MANNEQUIN_CATALOG.json
+# 2. 校验七档 1:1 标准人物比例（可选导出 3x 最近邻体型排布预演图）
+uv run --with pillow --with numpy python3 tools/body_archetypes.py --previs-out out_demo/body_archetypes_previs.png
+
+# 3. 一键重新生成全部 6 套 CC0 3D Z-Buffer 母版 + MANNEQUIN_CATALOG.json
 uv run --with pillow --with numpy python3 tools/build_mannequins.py
 
-# 3. 测试无损虚拟网格抽帧（实测 leak_pct = 0.0%）
+# 4. 测试无损虚拟网格抽帧（实测 leak_pct = 0.0%）
 uv run --with pillow --with numpy python3 tools/extract_pixel_asset.py \
   --input starters/tang_mingguang_64_nb3_card.png \
   --output out_demo/tang_extracted.png \
   --mode single --grid 64x64
 
-# 4. 测试零 API HSV 四品官服分色倍增（1 张纯蓝文官 -> 4 品官服序列帧）
+# 5. 测试零 API HSV 四品官服分色倍增（1 张纯蓝文官 -> 4 品官服序列帧）
 uv run --with pillow --with numpy python3 tools/palette_swap.py \
   --input samples/court_assets/civil_official_blue_N_4f.png \
   --preset tang_ranks \
   --out-dir out_demo/swaps
 
-# 5. 一键复现白模预演门禁（Previs）与最终 16 人盛唐太极殿早朝动态场景（PNG + GIF）
+# 6. 一键复现白模预演门禁（Previs）与最终 16 人盛唐太极殿早朝动态场景（PNG + GIF）
 uv run --with pillow --with numpy python3 tools/compose_axial_court.py --mode previs --out-dir out_demo/previs
 uv run --with pillow --with numpy python3 tools/compose_axial_court.py --mode final --plaque "太 极 殿" --out-dir out_demo/final
 ```
@@ -149,12 +153,14 @@ pixel-world-hybrid-craft/
 │   └── bldg_shangzhou_temple_*.png     # 商周宗庙 2:1 等距建筑
 ├── tools/                              # 100% 独立可运行的 Python CLI 工具链
 │   ├── pixel_zcanvas.py                # 3D Z-Buffer + 2-Bone IK + 4 色阶渲染内核
+│   ├── body_archetypes.py              # 七档标准人物比例生成器与 1:1 校验工具
 │   ├── build_mannequins.py             # 全套 6 种 CC0 母版生成器（二次定制模板）
 │   ├── extract_pixel_asset.py          # 通用无损虚拟网格抽帧器（single/2x2/1x4/2x4/scene）
 │   ├── palette_swap.py                 # 零 API HSV 色域保护换色倍增器
 │   └── compose_axial_court.py          # 一键可复现朝堂混合合成器（Previs/Final/匾额/VFX/GIF）
 ├── references/                         # 深度实战文档与可直接复制的提示词库
 │   ├── hybrid-architecture.md          # 四层混合架构、AI/程序分工边界与 ROI 实测对比
+│   ├── character-proportion-standard.md # 整身预烘焙+HSV 标准与七档 1:1 人物比例规范
 │   ├── production-sop.md               # 5 步工业化 SOP、白模门禁清单与跨题材复用蓝图
 │   ├── prompt-cookbook.md              # 7 大类资产的 NB3 实战 Prompt 模板与排错手册
 │   └── engine-import-guide.md          # Godot 4 / Unity / Phaser 3 像素导入与 Y-Sort 指南
@@ -165,16 +171,16 @@ pixel-world-hybrid-craft/
 
 ---
 
-## 借鉴与创新对比
+## 核心技术能力总览
 
-本项目向 [**`cayden970207/nb3-pixel-character-craft`**](https://github.com/cayden970207/nb3-pixel-character-craft) 致以诚挚谢意。以下是明确的能力继承与扩展边界：
-
-| 维度 | 借鉴自 `nb3-pixel-character-craft` | 本项目 (`pixel-world-hybrid-craft`) 的原创扩展 |
-| :--- | :--- | :--- |
-| **核心渲染引擎** | 3D Z-Buffer 4 色阶肢体分色母版思想 | 重构独立 `pixel_zcanvas.py`，新增建筑体块投影、四足动物骨骼、2-Bone IK 武器青色轨迹引导杆、中轴透视殿堂生成器 |
-| **虚拟网格与抽帧** | `>=10x` 虚拟像素块规律、`#FF00FF` 绿幕、亚像素相位搜索 + 3×3 中值无损抽帧 | 泛化为 `extract_pixel_asset.py`，统一支持 `single`、`2x2` 坐骑、`1x4` 挥砍/朝拜、`2x4` 行走与 `scene` 无绿幕全画幅内景 |
-| **资产覆盖范围** | 2D / 2.5D 角色步行与待机序列帧 | 扩展至 **2:1 等距建筑（1:1 门洞锁定）**、**跨物种 4 帧坐骑+骑手**、**4 帧战斗挥砍**、**16:9 正中轴宏大空殿**、**独立端坐君主** |
-| **生产流程与降本** | 单角色 5 方向自动镜像 8 向 | 首创 **白模预演门禁（Whitebox Previs Gate）**、**Palette-Swap-First 零 API HSV 群像倍增**、**程序化匾额手术** 与 **4 层混合场景合图** |
+| 维度 | `pixel-world-hybrid-craft` 核心能力 |
+| :--- | :--- |
+| **3D 母版渲染内核** | 独立 `tools/pixel_zcanvas.py`：3D Z-Buffer 4 色阶肢体分色、2:1 等距建筑体块投影、四足坐骑骨骼、2-Bone IK 武器青色引导杆、正中轴透视殿堂生成 |
+| **人物比例标准** | `tools/body_archetypes.py`：七档标准体型（`1m ≈ 32px`、成年头宽 `17–20px`、`SEAT_TOP_Z = 13px`、自下而上解剖链、引擎 `±1.0` 整数缩放锁死） |
+| **虚拟网格与无损抽帧** | `>=10x` 虚拟像素块规律、`#FF00FF` 色键、亚像素相位搜索 + 3×3 中值无损抽帧（`tools/extract_pixel_asset.py`，支持 `single`、`2x2`、`1x4`、`2x4`、`scene`） |
+| **角色换装与群像倍增** | 核心武器/重点外观走 **整身预烘焙精灵表**；阵营/品阶走 **`palette_swap.py` 零 API HSV 分色倍增** |
+| **资产覆盖范围** | 8 向行走与待机（5 规范向自动镜像）、**2:1 等距建筑（1:1 门洞锁定）**、**跨物种 4 帧坐骑+骑手**、**4 帧战斗挥砍**、**16:9 正中轴宏大空殿**、**独立端坐君主** |
+| **生产流程与降本** | **白模预演门禁（Whitebox Previs Gate）**、**程序化匾额手术**、程序化像素 VFX 与 **4 层混合场景合图** |
 
 ---
 

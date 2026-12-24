@@ -20,11 +20,11 @@ Every sprite and interior background produced by `pixel-world-hybrid-craft` is d
 
 | Asset Category | Cell Size | Pivot `(x, y)` | Recommended FPS | Loop |
 | :--- | :--- | :--- | :--- | :--- |
-| Standing Hero (`iso8` walk / idle) | `64×64` | `(32, 61)` (feet center) | Walk `8–10 fps`, Idle `4–6 fps` | Loop |
+| Standing Hero (`iso8` walk / idle) | `64×64` | `(32, 58)` (feet center) | Walk `8–10 fps`, Idle `4–6 fps` | Loop |
 | Seated Ruler (`emperor_seated_S_64`) | `64×64` | `(32, 56)` (seat base) | Static or subtle `3 fps` breath | Loop |
-| Bowing Official (`1×4` strip) | `64×64` | `(32, 61)` (feet center) | `4–5 fps` (or ping-pong bow) | Event / Loop |
+| Bowing Official (`1×4` strip) | `64×64` | `(32, 58)` (feet center) | `4–5 fps` (or ping-pong bow) | Event / Loop |
 | Mounted Rider (`2×2` -> `1×4`) | `96×96` | `(48, 86)` (hoof midline) | Trot `8 fps`, Gallop `10–12 fps` | Loop |
-| Combat Slash (`1×4` strip) | `64×64` | `(32, 61)` (feet center) | `10–12 fps` | One-shot |
+| Combat Slash (`1×4` strip) | `64×64` | `(32, 58)` (feet center) | `10–12 fps` | One-shot |
 | 2:1 Iso Building (`building_iso_192`) | `192×192` | `(96, 168)` (diamond center) | Static | — |
 | Incense Smoke / Lantern VFX | Procedural | Emitter anchor | `6–8 fps` | Loop |
 
@@ -71,7 +71,7 @@ AxialCourtScene (Node2D)
    - **Pixels Per Unit (PPU)**: `16` or `32` (match tile grid consistently)
    - **Filter Mode**: `Point (no filter)`
    - **Compression**: `None`
-   - **Pivot**: `Custom` → `(0.5, 0.05)` for `64×64` characters (`foot_y = 61`).
+   - **Pivot**: `Custom` → `(0.5, 0.094)` for `64×64` characters (`foot_y = 58`).
 2. Add **Pixel Perfect Camera** component to Main Camera:
    - Reference Resolution: `384 × 216`
    - Upscale Render Texture: `Enabled`
@@ -99,6 +99,6 @@ const config = {
 };
 
 // Inside create(): sort all actors by their foot Y coordinate every frame:
-// sprite.setOrigin(0.5, 61 / 64);
+// sprite.setOrigin(0.5, 58 / 64);
 // sprite.setDepth(sprite.y);
 ```

@@ -22,11 +22,12 @@ Define the spatial grammar before writing mannequin code:
 ## Step 2: Author Custom CC0 Mannequin + Mandatory Whitebox Previs Gate
 
 ### 2.1 Generate or Customize Mannequins
-Run the bundled generator to build all 6 clean-room CC0 mannequins:
+Run the bundled generators to verify 7-tier character proportions and build all 6 clean-room CC0 mannequins:
 ```bash
+uv run --with pillow --with numpy python3 tools/body_archetypes.py --previs-out out_demo/body_archetypes_previs.png
 uv run --with pillow --with numpy python3 tools/build_mannequins.py
 ```
-To create a brand-new mannequin (e.g., dragon boat, siege tower, mech, cathedral interior), import `PixelZCanvas` from `tools/pixel_zcanvas.py`:
+To lock character scale before authoring new mannequins, follow [character-proportion-standard.md](character-proportion-standard.md) (`1m ≈ 32px`, adult skull width `17–20px`, `SEAT_TOP_Z = 13px`, engine `scale = ±1.0`). To create a brand-new mannequin (e.g., dragon boat, siege tower, mech, cathedral interior), import `PixelZCanvas` from `tools/pixel_zcanvas.py`:
 - Render with 4-tone limb coding (or architectural zone color-coding) on a solid `#FF00FF` canvas.
 - Keep a clean `>= 4–8px` virtual-pixel margin on all four edges so weapons, roofs, and plumes never clip.
 - Upscale the final NB3 reference card with `Image.NEAREST` so each virtual pixel is a crisp square block.
@@ -52,7 +53,8 @@ Once the Whitebox Previs passes, generate only the **unique high-detail anchors*
 1. **Empty Hero Hall (`1 call`)**: Feed `mannequins/axial_court_384x216/ref2_axial_court_hall_384x216.png` (+ optional style reference card). **Explicitly demand an EMPTY hall with ZERO people.**
 2. **Standalone Seated Ruler (`1 call`)**: Feed `mannequins/axial_court_384x216/ref2_emperor_seated_S_64.png` on `#FF00FF` magenta background. **Explicitly demand NO throne/chair baked in.**
 3. **1 Base Multi-Rank Official Strip (`1 call`)**: Feed `mannequins/axial_court_384x216/ref2_civil_official_N_1x4.png` in **pure indigo-blue `#356099`**.
-4. **Reuse Existing Assets (`0 calls`)**: Pull `N` (back) and `S` (front) sprites directly from existing `iso8` 8-dir character sheets for armored generals and imperial guards.
+4. **Core Weapon / Major Outfit Variants**: Produce cohesive **Pre-Baked Full-Body Variant Sheets** from 3D Z-buffer + `COL_WEAPON` cyan guide mannequins.
+5. **Reuse Existing Assets (`0 calls`)**: Pull `N` (back) and `S` (front) sprites directly from existing `iso8` 8-dir character sheets for armored generals and imperial guards.
 
 > **Tip on Resolution**: Built-in 1K generation yields `0.0%` leak on `64×64` single sprites and `160×90` `1×4` strips. For dense `2×4` (8-frame) or `2×2` mount sheets, native 2K rendering (via API or Flow/Web handoff) pushes statistical extraction leak below `0.3%`.
 
@@ -73,7 +75,7 @@ uv run --with pillow --with numpy python3 tools/extract_pixel_asset.py \
 uv run --with pillow --with numpy python3 tools/extract_pixel_asset.py \
   --input raw_nb3/official_bow_1x4.png \
   --output extracted/civil_official_blue_N_4f.png \
-  --mode 1x4 --grid 160x90 --cell 64 --foot-y 61
+  --mode 1x4 --grid 160x90 --cell 64 --foot-y 58
 
 # 2x2 mount + rider trot sheet
 uv run --with pillow --with numpy python3 tools/extract_pixel_asset.py \

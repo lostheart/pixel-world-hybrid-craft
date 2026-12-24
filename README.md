@@ -10,11 +10,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md%20Ready-orange.svg)](SKILL.md)
 
-**`pixel-world-hybrid-craft`** is a full-scene **Hybrid Pixel-Art World Pipeline** for 2D/2.5D games. It unifies **custom CC0 3D Z-buffer mannequins** (2:1 isometric buildings, 4-frame mounts + riders, combat slash IK, and 16:9 frontal-axial symmetrical interiors), a **zero-cost Whitebox Previs Gate**, **minimal NB3 (Nano Banana 2) texture stamping with lossless virtual-grid extraction**, **zero-API HSV Palette-Swap-First crowd multiplication**, and **programmatic plaque surgery + procedural pixel VFX** — enabling indie developers, studios, and AI Agents to produce **1:1 scale-locked, alpha-clean, Godot / Unity / Phaser-ready pixel game worlds** at a fraction of pure-AI cost.
-
-> **Acknowledgments & Upstream Inspiration**  
-> The core character sprite extraction and 3D Z-buffer 4-tone limb-coded mannequin concepts in this repository draw direct inspiration from the excellent open-source project [**`cayden970207/nb3-pixel-character-craft`**](https://github.com/cayden970207/nb3-pixel-character-craft) (MIT code / CC0-1.0 mannequins).  
-> Building on that character-sprite foundation, this project extends the methodology into a **complete world-scale hybrid pipeline** covering 2:1 isometric buildings, cross-species mounted riders, combat slash IK, grand symmetrical empty interiors, zero-API palette-swapped crowds, whitebox previsualization, and dynamic Y-Sort scene composition (see [Upstream Credit & Extensions](#upstream-credit--extensions)).
+**`pixel-world-hybrid-craft`** is a full-scene **Hybrid Pixel-Art World Pipeline** for 2D/2.5D games. It unifies **custom CC0 3D Z-buffer mannequins** (2:1 isometric buildings, 4-frame mounts + riders, combat slash IK, and 16:9 frontal-axial symmetrical interiors), a **7-tier 1:1 canonical character proportion standard**, a **zero-cost Whitebox Previs Gate**, **Pre-Baked Full-Body Variant Sheets with lossless virtual-grid extraction**, **zero-API HSV Palette-Swap-First crowd multiplication**, and **programmatic plaque surgery + procedural pixel VFX** — enabling indie developers, studios, and AI Agents to produce **1:1 scale-locked, alpha-clean, Godot / Unity / Phaser-ready pixel game worlds** at a fraction of pure-AI cost.
 
 ---
 
@@ -42,6 +38,10 @@
 | :---: |
 | ![Buildings 1:1 Showcase](samples/showcase_buildings_1to1.png) |
 
+| Canonical 7-Tier Body Archetypes (`1m ~ 32px` · Adult Skull `17–20px` · Stand / Seated / Crouch) |
+| :---: |
+| ![Canonical 7-Tier Body Archetypes 1:1](samples/showcase_body_archetypes_1to1.png) |
+
 ---
 
 ## Core Architecture: 4-Layer Hybrid Pipeline
@@ -65,13 +65,14 @@ Instead of forcing one tool to do everything, route every asset to the optimal b
 +-----------------------------------------------------------------------------+
 ```
 
-### 5 Hard-Earned Production Rules
+### 6 Hard-Earned Production Rules
 
 1. **Golden Rule for Hero Interiors**: **Never draw hero palace/temple interiors with flat procedural polygons** — they clash immediately against rich `64×64` AI pixel characters. Instead, generate a **strictly empty** hero interior hall using a custom axial-symmetry CC0 mannequin + NB3, then Y-Sort independent sprites and procedural VFX on top.
 2. **Mandatory Whitebox Previs Gate**: Before paying for NB3 hall or ruler textures, run `compose_axial_court.py --mode previs` to place real character sprites onto the flat CC0 architectural mannequin. In 2 seconds at `$0`, you catch seat-height mismatches, occlusion bugs, and framing issues.
 3. **Palette-Swap-First Hue Isolation**: For any multi-rank or multi-faction crowd class (officials, troops, mages), deliberately generate the base outfit in **pure indigo-blue (`#356099`, HSV `H ∈ [0.52, 0.70]`)** — isolated from warm skin tones, black hats/hair, gold belts, and ivory props, while safely avoiding `#FF00FF` chroma-key collisions. Then run `tools/palette_swap.py` to multiply 1 base sprite into 4–8 ranks in 0.2 seconds at `$0`.
 4. **Dual-Perspective Zero-Cost Reuse**: Use **2:1 Isometric 8-Dir (`iso8`)** for outdoor exploration and **Frontal-Axial Symmetry (`384×216` 16:9)** for ceremonial interiors — back-facing court attendees reuse the `N` row and front-facing guards reuse the `S` row straight from your existing `iso8` walk sheets with zero extra generation.
 5. **Programmatic Plaque Surgery**: Never waste 10 NB3 re-rolls hoping AI renders legible tiny pixel text on architectural plaques. Keep the AI-painted carved gilded border and use code to cleanly stamp crisp pixel calligraphy (e.g., `太 极 殿` or `WAR ROOM`) in 3 seconds at `$0`.
+6. **Pre-Baked Full-Body Variant Sheets + 7-Tier 1:1 Character Proportions**: Bake cohesive full-body sheets for core weapons/outfits, multiply factions/ranks at `$0` via `palette_swap.py`, and lock every humanoid to the **7-tier canonical body archetype standard** (`1m ≈ 32px`, adult skull **`17–20px`**, `SEAT_TOP_Z = 13px`, engine `scale = ±1.0`) enforced by `tools/body_archetypes.py` (see [references/character-proportion-standard.md](references/character-proportion-standard.md)).
 
 ---
 
@@ -84,22 +85,25 @@ Requires only Python 3.10+ and `uv` (or `pillow` + `numpy`). **No API key requir
 git clone https://github.com/lostheart/pixel-world-hybrid-craft.git
 cd pixel-world-hybrid-craft
 
-# 2. Regenerate all 6 CC0 3D Z-buffer mannequins + MANNEQUIN_CATALOG.json
+# 2. Verify canonical 7-tier character proportions (and optionally export a 3x lineup previs)
+uv run --with pillow --with numpy python3 tools/body_archetypes.py --previs-out out_demo/body_archetypes_previs.png
+
+# 3. Regenerate all 6 CC0 3D Z-buffer mannequins + MANNEQUIN_CATALOG.json
 uv run --with pillow --with numpy python3 tools/build_mannequins.py
 
-# 3. Verify lossless virtual-grid extraction (measured leak_pct = 0.0%)
+# 4. Verify lossless virtual-grid extraction (measured leak_pct = 0.0%)
 uv run --with pillow --with numpy python3 tools/extract_pixel_asset.py \
   --input starters/tang_mingguang_64_nb3_card.png \
   --output out_demo/tang_extracted.png \
   --mode single --grid 64x64
 
-# 4. Run zero-API HSV Palette-Swap-First multiplication (1 blue base -> 4 rank strips)
+# 5. Run zero-API HSV Palette-Swap-First multiplication (1 blue base -> 4 rank strips)
 uv run --with pillow --with numpy python3 tools/palette_swap.py \
   --input samples/court_assets/civil_official_blue_N_4f.png \
   --preset tang_ranks \
   --out-dir out_demo/swaps
 
-# 5. Reproduce both Whitebox Previs and the final 16-character animated court (PNG + GIF)
+# 6. Reproduce both Whitebox Previs and the final 16-character animated court (PNG + GIF)
 uv run --with pillow --with numpy python3 tools/compose_axial_court.py --mode previs --out-dir out_demo/previs
 uv run --with pillow --with numpy python3 tools/compose_axial_court.py --mode final --plaque "太 极 殿" --out-dir out_demo/final
 ```
@@ -150,12 +154,14 @@ pixel-world-hybrid-craft/
 │   └── bldg_shangzhou_temple_*.png     # Shang-Zhou 2:1 Iso Ancestral Shrine
 ├── tools/                              # 100% self-contained Python CLI toolchain
 │   ├── pixel_zcanvas.py                # 3D Z-buffer + 2-Bone IK + 4-tone rendering kernel
+│   ├── body_archetypes.py              # 7-tier canonical character proportion standard & lineup previs
 │   ├── build_mannequins.py             # Generator for all 6 CC0 mannequins (template for custom rigs)
 │   ├── extract_pixel_asset.py          # Generalized lossless extractor (single/2x2/1x4/2x4/scene)
 │   ├── palette_swap.py                 # Zero-API HSV region-protected palette-swap multiplier
 │   └── compose_axial_court.py          # 1-command Hybrid Court compositor (Previs/Final/Plaque/VFX/GIF)
 ├── references/                         # Deep-dive manuals & copy-paste NB3 prompt library
 │   ├── hybrid-architecture.md          # 4-layer architecture, AI vs Procedural matrix & ROI benchmarks
+│   ├── character-proportion-standard.md # Pre-baked full-body + HSV policy & 7-tier 1:1 scale spec
 │   ├── production-sop.md               # 5-step industrial SOP, Previs checklist & cross-genre reuse
 │   ├── prompt-cookbook.md              # Battle-tested NB3 prompts for all 7 asset classes + troubleshooting
 │   └── engine-import-guide.md          # Godot 4, Unity & Phaser 3 pixel-perfect & Y-Sort import guide
@@ -166,16 +172,16 @@ pixel-world-hybrid-craft/
 
 ---
 
-## Upstream Credit & Extensions
+## Core Pipeline Capabilities
 
-We sincerely thank [**`cayden970207/nb3-pixel-character-craft`**](https://github.com/cayden970207/nb3-pixel-character-craft) for pioneering the foundational NB3 pixel-character methodology. Here is the exact boundary of what is adapted versus newly extended:
-
-| Dimension | Learned / Adapted from `nb3-pixel-character-craft` | Original Extensions in `pixel-world-hybrid-craft` |
-| :--- | :--- | :--- |
-| **3D Mannequin Kernel** | 3D Z-buffer 4-tone limb-coded mannequin rendering | Clean-room `pixel_zcanvas.py` adding isometric architectural projection, quadruped mount rigs, 2-Bone IK cyan weapon guide bars, and frontal-axial palace geometry |
-| **Grid & Extraction** | `>=10x` virtual-pixel block law, `#FF00FF` chroma key, sub-pixel phase search + 3×3 median extraction | Generalized `extract_pixel_asset.py` unifying `single`, `2x2` mounts, `1x4` combat/court strips, `2x4` walk sheets, and full-bleed `scene` interiors |
-| **Asset Coverage** | 2D / 2.5D character walk & idle sprite sheets | Extended to **2:1 iso buildings (1:1 doorway lock)**, **cross-species 4-frame mounts + riders**, **4-frame combat slashes**, **16:9 empty axial throne halls**, and **standalone seated rulers** |
-| **Workflow & ROI** | 5-direction auto-mirroring to 8 directions | Introduced **Whitebox Previs Gate**, **Palette-Swap-First zero-API HSV crowd multiplication**, **programmatic plaque calligraphy surgery**, and **4-layer hybrid scene composition** |
+| Dimension | Capability in `pixel-world-hybrid-craft` |
+| :--- | :--- |
+| **3D Mannequin Kernel** | Self-contained `tools/pixel_zcanvas.py` providing 3D Z-buffer 4-tone limb-coded rendering, isometric architectural projection, quadruped mount rigs, 2-Bone IK cyan weapon guide bars, and frontal-axial palace geometry |
+| **Character Proportion Standard** | `tools/body_archetypes.py` enforcing 7-tier canonical body archetypes (`1m ≈ 32px`, `17–20px` adult skull band, `SEAT_TOP_Z = 13px`, upward anatomical head chain, `±1.0` integer scale lock) |
+| **Grid & Extraction** | `>=10x` virtual-pixel block law, `#FF00FF` chroma key, sub-pixel phase search + 3×3 median extraction via `tools/extract_pixel_asset.py` (`single`, `2x2`, `1x4`, `2x4`, `scene`) |
+| **Character Equipment & Crowds** | **Pre-Baked Full-Body Variant Sheets** for core handheld weapons/outfits + **Palette-Swap-First** zero-API HSV rank/faction multiplication (`tools/palette_swap.py`) |
+| **Asset Coverage** | 2D / 2.5D 8-dir walk & idle sheets (5-dir auto-mirror), **2:1 iso buildings (1:1 doorway lock)**, **cross-species 4-frame mounts + riders**, **4-frame combat slashes**, **16:9 empty axial throne halls**, and **standalone seated rulers** |
+| **Workflow & Scene Assembly** | **Whitebox Previs Gate**, **programmatic plaque calligraphy surgery**, procedural pixel VFX, and **4-layer hybrid scene composition** |
 
 ---
 

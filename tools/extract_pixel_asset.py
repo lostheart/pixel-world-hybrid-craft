@@ -13,11 +13,6 @@ Method:
   1. Per-slot 10x10 sub-pixel phase search minimizing intra-block RGB variance.
   2. 3x3 inner-core median sampling per virtual pixel block (eliminates edge blur/JPEG ring).
   3. BFS border flood-fill #FF00FF chroma-key removal + 1px pink-fringe cleanup + sliver pruning.
-
-Attribution:
-  Sub-pixel phase search, 3x3 inner-core median downsampling, and #FF00FF flood-fill
-  defringing are adapted from `nb3-pixel-character-craft`
-  (https://github.com/cayden970207/nb3-pixel-character-craft, MIT License).
 """
 
 import os

@@ -6,16 +6,16 @@ description: >-
   combat slash IK, and 16:9 frontal-axial symmetrical interiors), a zero-cost
   Whitebox Previs Gate, NB3 (Nano Banana 2) lossless virtual-grid extraction,
   zero-API HSV Palette-Swap-First sprite multiplication, programmatic plaque
-  calligraphy surgery, and procedural pixel VFX/scene composition. Extends the
-  character-sprite methodology of nb3-pixel-character-craft to complete, engine-ready
-  game worlds.
+  calligraphy surgery, and procedural pixel VFX/scene composition. Delivers complete,
+  1:1 scale-locked, engine-ready 2D/2.5D pixel game worlds using Pre-Baked Full-Body
+  Variant Sheets and a 7-tier canonical character proportion standard.
 ---
 
 # Pixel World Hybrid Craft (`pixel-world-hybrid-craft`)
 
 Production-ready **Hybrid Pixel World Pipeline** for AI Agents and indie/studio game teams.
 
-> **Upstream Credit**: This skill builds directly on the foundational character-sprite methodology of [`cayden970207/nb3-pixel-character-craft`](https://github.com/cayden970207/nb3-pixel-character-craft) (3D Z-buffer 4-tone limb-coded mannequins, `>=10x` virtual-pixel block sizing, `#FF00FF` chroma keying, and sub-pixel phase + 3×3 median lossless extraction) and extends it into a **full-scene hybrid world pipeline** covering buildings, mounts, combat actions, grand symmetrical interiors, palette-swapped crowds, and procedural VFX/HUD assembly.
+> **Core Pipeline**: Self-contained 3D Z-buffer 4-tone limb-coded mannequins, `>=10x` virtual-pixel block sizing, `#FF00FF` chroma keying, sub-pixel phase + 3×3 median lossless extraction, Pre-Baked Full-Body Variant Sheets with HSV crowd multiplication, and a 7-tier 1:1 canonical character proportion standard — extended across buildings, mounts, combat actions, grand symmetrical interiors, and procedural VFX/HUD assembly.
 
 ---
 
@@ -27,7 +27,7 @@ Never force a single technique to do everything. Route every asset to the layer 
 | :--- | :--- | :--- | :--- |
 | **Layer 1: World & Hero Architecture** | 2:1 Iso hero buildings, empty grand interiors (palaces, temples, guilds), large mounts | **Custom CC0 Mannequin + NB3 (1–2 calls)** | Hand-painted architectural textures, carved reliefs, and lighting depth that flat code cannot match |
 | **Layer 1B: Seamless Generic Terrain** | Cobblestone roads, grass tiles, carpet strips, courtyard paving | **Procedural Python / Tilemap** | 100% seamless tiling, zero API cost, infinite variations |
-| **Layer 2: Characters, Riders & Crowds** | Base heroes, seated rulers, bowing officials, 8-dir walk cycles, combat slashes | **NB3 Base Anchor + Zero-API HSV Palette-Swap** | Generates 1 base outfit in an isolated hue (e.g., pure indigo-blue), then multiplies into 4–8 ranks/factions for `$0` |
+| **Layer 2: Characters, Riders & Crowds** | Base heroes, seated rulers, bowing officials, 8-dir walk cycles, combat slashes, weapon variants | **Pre-Baked Full-Body Variant Sheets + Zero-API HSV Palette-Swap** | Generates cohesive full-body sheets (3–5 core weapons/outfits) via 3D Z-buffer mannequins, and multiplies ranks/factions for `$0` from an isolated hue (e.g. `#356099`). |
 | **Layer 3: Dynamic VFX & Precision Text** | Incense smoke, lantern breathing glow, aura particles, 32×32 UI icons, **plaque calligraphy surgery** | **Procedural Python / Engine Shaders** | 100% alpha-clean animations; fixes AI pixel-text gibberish (e.g. hall plaques) in 3 seconds at `$0` |
 | **Layer 4: Scene & Engine Assembly** | Y-Sort depth ordering, camera framing, NPC formations, RPG dialogue HUD | **Python Compositor / Godot 4 / Unity / Phaser 3** | Any seat, formation, or dialogue change takes 1 second without re-rolling AI images |
 
@@ -91,6 +91,8 @@ Every asset across all 4 layers MUST obey the same visual rules so AI sprites, b
 4. **Chroma Key**: Pure solid `#FF00FF` magenta background for all standalone sprites, buildings, mounts, and strips. **Never put magenta/pink clothing on a character** — use crimson (`#9A2828`), purple-indigo (`#5C3478`), or blue (`#356099`) instead.
 5. **Palette-Swap-First Hue Isolation**: Whenever a character class needs multiple ranks/factions (officials, soldiers, mages), generate the base sprite in **pure indigo-blue (`#356099`, HSV `H ∈ [0.52, 0.70]`)**, isolated from warm skin tones, black caps/hair, gold belts, and ivory props. Then run `tools/palette_swap.py` for zero-API multiplication.
 6. **Virtual-Pixel Block Law**: Keep `rendered_width / virtual_grid_width >= 10` (ideally `>= 10x` on 1K, `>= 16x` on 2K) so 3×3 median extraction achieves `0.0%` background leak.
+7. **Pre-Baked Full-Body Variant Sheets + HSV Palette-Swap**: For 3–5 core handheld weapons or unique outfits, bake cohesive full-body sprite sheets from 3D Z-buffer + 2-Bone IK mannequins (`COL_WEAPON` cyan guide) and swap textures at runtime. Use `tools/palette_swap.py` for `$0` rank/faction recolors. Never overlay procedural floating arms ("third hand").
+8. **7-Tier 1:1 Character Proportion Lock (`1m ≈ 32px`)**: All humanoid mannequins derive from `tools/body_archetypes.py` (`CHILD`, `YOUTH_PETITE`, `ADULT_SLIM`, `ADULT_STD`, `ELDER`, `TALL_BURLY` in `64×64` at `foot_y=57.5`; `BOSS_TOWERING` in `72×72` at `foot_y=65.5`). Keep adult skull width strictly in **`17–20px`**, `SEAT_TOP_Z = 13px`, `TABLE_TOP_Z = 22px`, upward head chain (`chest_top + head_ry + neck_gap`), and engine sprite `scale` strictly `±1.0` (mirror only — zero non-integer Mixel scaling).
 
 ---
 
@@ -100,6 +102,7 @@ All tools are 100% self-contained Python scripts runnable via `uv run --with pil
 
 | Script | Purpose | Example Command |
 | :--- | :--- | :--- |
+| `tools/body_archetypes.py` | Verifies the 7-tier canonical body archetype proportions (`1m ≈ 32px`, `17–20px` adult skull band, `stand`/`seated`/`crouch`) and exports a `3×` nearest-neighbor lineup previs. | `uv run --with pillow --with numpy python3 tools/body_archetypes.py --previs-out out_lineup.png` |
 | `tools/build_mannequins.py` | Regenerates all 6 CC0 mannequins + `mannequins/MANNEQUIN_CATALOG.json` (and serves as template for creating custom mannequins). | `uv run --with pillow --with numpy python3 tools/build_mannequins.py` |
 | `tools/extract_pixel_asset.py` | Generalized lossless virtual-grid extractor (`single`, `2x2`, `1x4`, `2x4`, `scene`) with sub-pixel phase search, 3×3 median sampling, border-flood `#FF00FF` removal, and `leak_pct` QC metrics. | `uv run --with pillow --with numpy python3 tools/extract_pixel_asset.py --input raw.png --output clean.png --mode single --grid 64x64` |
 | `tools/palette_swap.py` | Zero-API HSV region-protected Palette-Swap-First multiplier (`tang_ranks`, `cloak_factions`). | `uv run --with pillow --with numpy python3 tools/palette_swap.py --input samples/court_assets/civil_official_blue_N_4f.png --preset tang_ranks --out-dir out_swaps` |
@@ -112,6 +115,7 @@ All tools are 100% self-contained Python scripts runnable via `uv run --with pil
 
 Read the relevant reference file when executing a stage:
 - **Architecture & ROI**: [references/hybrid-architecture.md](references/hybrid-architecture.md) — 4-layer architecture, AI vs Procedural decision matrix, 1:1 scale table, and chapter-level cost comparison.
+- **Character Proportions & Equipment Standard**: [references/character-proportion-standard.md](references/character-proportion-standard.md) — Pre-Baked Full-Body + HSV Palette-Swap standard, 7-tier `CHAR.*` body archetype table, anatomical invariants, and `1m ≈ 32px` world-scale anchors.
 - **Step-by-Step SOP**: [references/production-sop.md](references/production-sop.md) — 5-step industrial workflow, Whitebox Previs Gate checklist, Plaque Calligraphy Surgery, and multi-era reuse blueprint.
 - **Copy-Paste NB3 Prompts**: [references/prompt-cookbook.md](references/prompt-cookbook.md) — Battle-tested NB3 prompts for every asset type (characters, buildings, mounts, combat slash, empty axial throne hall, seated ruler, back-view official) plus troubleshooting.
 - **Game Engine Import**: [references/engine-import-guide.md](references/engine-import-guide.md) — Godot 4, Unity, and Phaser 3 setup (`Nearest` filtering, `foot_y` pivots, Y-Sort tree, animation FPS).

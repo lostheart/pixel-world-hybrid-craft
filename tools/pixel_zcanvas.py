@@ -4,12 +4,6 @@ Self-Contained 3D-to-2D Pixel Z-Buffer & 2-Bone IK Core (MIT)
 Provides deterministic 3D ellipsoid/capsule rasterization, analytic sagittal
 2-bone inverse kinematics, and 4-tone greyscale limb coding for clean-room CC0
 pixel-art mannequins.
-
-Attribution:
-  The PixelZCanvas Z-buffer rasterizer, 2-bone IK solver, and 4-tone left/right
-  greyscale limb-coding convention are adapted from the open-source project
-  `nb3-pixel-character-craft` (https://github.com/cayden970207/nb3-pixel-character-craft,
-  MIT License / CC0-1.0).
 """
 
 import math

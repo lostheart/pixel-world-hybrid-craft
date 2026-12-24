@@ -1,6 +1,6 @@
 # Hybrid Pixel World Architecture & Division of Labor
 
-> **Foundation Credit**: The character-sprite extraction and 3D Z-buffer 4-tone mannequin core in this architecture builds upon [`cayden970207/nb3-pixel-character-craft`](https://github.com/cayden970207/nb3-pixel-character-craft). This document specifies how to extend that character methodology into a complete, scalable **4-Layer Hybrid Pixel World Pipeline** covering architecture, mounts, combat, grand ceremonial interiors, crowd multiplication, and procedural VFX.
+> **Architecture Overview**: This document specifies the complete, scalable **4-Layer Hybrid Pixel World Pipeline** — combining self-contained 3D Z-buffer mannequins, a 7-tier 1:1 character proportion standard, Pre-Baked Full-Body Variant Sheets + zero-API HSV Palette-Swap, lossless virtual-grid extraction, grand ceremonial interiors, and procedural VFX.
 
 ---
 
@@ -62,11 +62,11 @@ All assets share a single visual contract anchored to the **`studio_64` standing
 
 | Entity | Virtual Grid / Cell | Visible Height | Proportion Anchor |
 | :--- | :--- | :--- | :--- |
-| Standing Character (`studio_64`) | `64×64` | `54–59 px` | `1.0x` baseline (approx. 1.75 m) |
+| Standing Character (`studio_64`, 7-tier archetypes) | `64×64` (`72×72` boss) | `38–61 px` (`63–68 px` boss) | `1m ≈ 32px` baseline; 4 adult tiers share **`17–20px`** skull width (`tools/body_archetypes.py`) |
 | Seated Ruler (`emperor_seated_S_64`) | `64×64` | `42–46 px` | `0.78x` standing height (no chair baked in) |
 | Mounted Rider (`mount_rider_iso_2x2`) | `96×96` / frame | `78–86 px` | `1.45x` standing height (matches real horse + rider) |
 | Combat Slash (`combat_slash_iso_1x4`) | `64×64` / frame (`160×90` strip) | `54–60 px` | `1.0x` standing height + extended blade reach |
-| 2:1 Iso Hero Building (`building_iso_192`) | `192×192` | `160–185 px` | Doorway opening `~52–60 px` tall (`1:1` walkable scale) |
+| 2:1 Iso Hero Building (`building_iso_192`) | `192×192` | `160–185 px` | Compact `192×192` doorway `~52–60 px` (full-headroom standard: `64–68 px`) |
 | Axial Interior Hall (`axial_court_384x216`) | `384×216` (16:9) | `216 px` full screen | Seat-to-screen ratio validated via Whitebox Previs Gate |
 
 ### Visual Cohesion Rules
@@ -74,6 +74,13 @@ All assets share a single visual contract anchored to the **`studio_64` standing
 - **Lighting**: Consistent **top-left directional key light** across buildings, interiors, mounts, and characters.
 - **Scaling**: Always **Nearest-Neighbor (`NEAREST`)** at integer display scales (`1×`, `2×`, `3×`, `4×`).
 - **Resolution & Block Law**: Maintain `rendered_width / virtual_grid_width >= 10` (e.g. `64×64` rendered at `>= 1024px` gives `16px/virtual-pixel`, achieving `0.0%` extraction leak even on 1K models; dense `2×4` sheets benefit from native 2K rendering to stay under `0.3%` leak).
+- **Engine Scale Lock**: Keep character sprite `scale` strictly at `±1.0` (horizontal mirroring only). Never apply non-integer scaling to compensate for proportion drift.
+
+### Character Equipment Standard: Pre-Baked Full-Body Variant Sheets + Zero-API HSV Palette-Swap
+Keep character equipment cohesive and animation-stable across all directions and frames:
+- Bake **3–5 core handheld weapon / outfit variants** as complete, cohesive full-body sprite sheets via `PixelZCanvas` 3D Z-buffer + 2-Bone IK + `COL_WEAPON` cyan guide bars → NB3 → `extract_pixel_asset.py`.
+- Multiply ranks, factions, and recolors at `$0` via `tools/palette_swap.py`.
+- See [character-proportion-standard.md](character-proportion-standard.md) for the complete 7-tier archetype table (`CHILD` through `BOSS_TOWERING`), `SEAT_TOP_Z = 13px` furniture datum, and anatomical invariants.
 
 ---
 
